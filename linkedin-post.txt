@@ -1,0 +1,20 @@
+Excited to share my first data engineering project: a full analysis of Heathrow flight punctuality in 2025, built with SQL Server and Power BI on real UK Civil Aviation Authority data.
+
+What I did:
+• Loaded the CAA's annual file (13,217 rows) and all 12 monthly files (77,837 rows) into SQL Server — first by hand, then with a reusable BULK INSERT script
+• Cleaned the data properly: staging tables, typed clean tables, and real data-quality detective work (including one airline whose name contains commas and quietly broke the loader)
+• Analysed it with SQL: flight-weighted delays, cancellation rates, CTEs, window functions, views — then a JOIN against an airline lookup table I built (country + alliance for 94 airlines)
+• Built a 5-page Power BI dashboard connected live to the SQL database
+
+Three findings that stuck with me:
+✈️ Kigali is Heathrow's worst route — 55 minutes average delay
+🔥 March 2025 cancellations spiked to 4.61% (normally ~1%) — the month Heathrow closed for a day after the substation fire. You can literally see a news event in the data
+🏆 SkyTeam is Heathrow's best-performing alliance (11.52 min); Star Alliance the worst (14.70), dragged down by Air India at 32.04
+
+Biggest lesson: never trust a simple average. RwandAir "averaged" 130 minutes of delay — on just 4 routes. Weighting by flights and setting minimum thresholds changed every ranking.
+
+This is Project 1 of a 5-project Heathrow portfolio I'm building as I move into data engineering. Code, queries and dashboard screenshots are on GitHub — link in the comments / below.
+
+[PASTE GITHUB LINK HERE]
+
+#DataEngineering #SQL #PowerBI #DataAnalytics #CareerChange
